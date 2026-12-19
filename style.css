@@ -38,8 +38,8 @@ nav {
 .nav-logo {
   display: flex;              /* 让头像和文字横向排列 */
   align-items: center;        /* 垂直居中 */
-  gap: 10px;                  /* 头像和文字之间的距离 */
-  font-size: 30px;
+  gap: 5px;                  /* 头像和文字之间的距离 */
+  font-size: 25px;
   font-weight: 600;
   color: #0d11dd;
   text-decoration: none;      /* 如果是 a 标签，去掉下划线 */
