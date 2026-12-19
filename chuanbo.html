@@ -122,6 +122,23 @@
     color:var(--accent);border-radius:9px;padding:7px 14px;font-size:13px;cursor:pointer;
   }
   .toggle-btn:hover{background:#d6e8e0}
+  .answer-input{
+    width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-size:16px;font-family:inherit;resize:vertical;background:#fdfdfb;color:var(--ink);
+    line-height:1.6;
+  }
+  .answer-input:focus{outline:none;border-color:var(--accent)}
+  .answer-input:disabled{background:#f2f1ec;color:var(--ink-soft)}
+  .opt.selected{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.selected .opt-key{background:var(--accent);border-color:var(--accent);color:#fff}
+  .submit-btn{
+    margin-top:12px;background:var(--accent);border:1px solid var(--accent);color:#fff;
+    border-radius:9px;padding:9px 16px;font-size:13.5px;cursor:pointer;
+  }
+  .submit-btn:hover{background:#266953}
+  .submit-btn:disabled{opacity:.5;cursor:default}
+  .submit-btn.plain{background:var(--card);color:var(--accent)}
+  .submit-btn.plain:hover{background:var(--accent-soft)}
   .hint{font-size:12.5px;color:#9aa7aa;margin-top:8px}
   .term-name{font-size:15.5px;font-weight:700}
   .nav-row{display:flex;gap:10px;margin-top:4px}
@@ -646,6 +663,8 @@ let answeredCount = 0;
 let correctCount = 0;
 let currentIdx = 0;
 let filteredList = [];
+let pendingSel = {};   // 选择题未提交前的勾选
+let selfText = {};     // 主观题自填内容
 
 const TYPE_META = {
   term:{label:"名词",cls:"term"},
@@ -692,7 +711,7 @@ function buildToolbar(){
     btn.onclick=()=>{filterType=btn.dataset.type;currentIdx=0;buildToolbar();render();};
   });
   document.getElementById("resetBtn").onclick=()=>{
-    choiceState={};answeredCount=0;correctCount=0;currentIdx=0;render();updateStat();
+    choiceState={};pendingSel={};selfText={};answeredCount=0;correctCount=0;currentIdx=0;render();updateStat();
   };
 }
 
@@ -731,7 +750,9 @@ function render(){
   html += `<div class="card-head"><span class="chapter-label">${q.chapter}</span><span class="tag ${meta.cls}">${meta.label}</span></div>`;
   html += `<div class="q-text">${q.q || q.name}</div>`;
 
+  const pending=pendingSel[key]||[];
   if(q.type==="choice"){
+    const multi=q.answer.length>1;
     html += `<div class="options">`;
     q.options.forEach(op=>{
       let cls="opt";
@@ -740,6 +761,8 @@ function render(){
         if(q.answer.includes(op.k)) cls+=" correct";
         else if(st.selected.includes(op.k)) cls+=" wrong";
         else cls+=" dim";
+      } else if(pending.includes(op.k)){
+        cls+=" selected";
       }
       html += `<div class="${cls}" data-k="${op.k}">
         <span class="opt-key">${op.k}</span><span>${op.t}</span></div>`;
@@ -749,15 +772,20 @@ function render(){
       html += `<div class="answer-box show"><div class="ans-label">参考答案：${q.answer.join("、")}</div>`;
       if(q.note) html += `<div class="ans-content">${q.note}</div>`;
       html += `</div>`;
+    } else {
+      html += `<button class="submit-btn" id="submitChoice">提交答案${multi?"（多选）":""}</button>`;
     }
   } else if(q.type==="blank"){
-    html += `<button class="toggle-btn" data-toggle="blank">显示答案</button>`;
+    html += `<textarea class="answer-input" id="selfInput" rows="2" placeholder="先自己填写答案，再点击对答案">${selfText[key]||""}</textarea>`;
+    html += `<button class="submit-btn plain" id="submitSelf">对答案</button>`;
     html += `<div class="answer-box" id="ans-box"><div class="ans-label">参考答案</div><div class="ans-content">${q.answer}</div></div>`;
   } else if(q.type==="term"){
-    html += `<button class="toggle-btn" data-toggle="term">查看释义</button>`;
+    html += `<textarea class="answer-input" id="selfInput" rows="3" placeholder="先在下面默写名词解释，再对照参考答案">${selfText[key]||""}</textarea>`;
+    html += `<button class="submit-btn plain" id="submitSelf">查看释义</button>`;
     html += `<div class="answer-box" id="ans-box"><div class="ans-content">${q.answer || "本词条请对照课程教材的名词解释背诵。"}</div></div>`;
   } else {
-    html += `<button class="toggle-btn" data-toggle="qa">查看答题提示</button>`;
+    html += `<textarea class="answer-input" id="selfInput" rows="5" placeholder="先自己组织答案要点，再查看参考提示">${selfText[key]||""}</textarea>`;
+    html += `<button class="submit-btn plain" id="submitSelf">查看参考要点</button>`;
     html += `<div class="answer-box" id="ans-box"><div class="ans-content">开放题，请结合教材要点与课堂笔记组织作答；可从定义、原因、特点、代表人物/理论、意义评价几个角度展开。</div></div>`;
   }
   html += `</div>`;
@@ -768,33 +796,46 @@ function render(){
   </div>`;
   main.innerHTML=html;
 
-  /* 选择题点击 */
+  /* 选择题：先勾选，不立即判分 */
   main.querySelectorAll(".opt").forEach(el=>{
     el.onclick=()=>{
       if(choiceState[key]) return;
       const opt=el.dataset.k;
-      const prev=choiceState[key]?choiceState[key].selected:[];
-      let selected;
+      let sel=pendingSel[key]||[];
       if(q.answer.length>1){
-        selected=prev.includes(opt)?prev.filter(x=>x!==opt):[...prev,opt];
-        if(selected.length===0) return;
+        sel=sel.includes(opt)?sel.filter(x=>x!==opt):[...sel,opt];
       } else {
-        selected=[opt];
+        sel=[opt];
       }
-      const correct=q.answer.every(a=>selected.includes(a)) && selected.every(s=>q.answer.includes(s));
-      choiceState[key]={selected,correct};
+      pendingSel[key]=sel;
+      main.querySelectorAll(".opt").forEach(o=>{
+        o.classList.toggle("selected", sel.includes(o.dataset.k));
+      });
+    };
+  });
+  /* 选择题提交判分 */
+  const submitChoice=document.getElementById("submitChoice");
+  if(submitChoice){
+    submitChoice.onclick=()=>{
+      const sel=pendingSel[key]||[];
+      if(sel.length===0){submitChoice.textContent="请先选择选项";return;}
+      const correct=q.answer.every(a=>sel.includes(a)) && sel.every(s=>q.answer.includes(s));
+      choiceState[key]={selected:sel,correct};
       answeredCount++;
       if(correct) correctCount++;
       render();updateStat(all.length);
     };
-  });
-  /* 答案展开 */
-  const toggle=main.querySelector(".toggle-btn");
-  if(toggle){
-    toggle.onclick=()=>{
-      const box=document.getElementById("ans-box");
-      box.classList.toggle("show");
-      toggle.textContent=box.classList.contains("show")?(toggle.dataset.toggle==="blank"?"隐藏答案":"收起"):"显示答案";
+  }
+  /* 主观题：先填写，提交后再对答案 */
+  const submitSelf=document.getElementById("submitSelf");
+  const input=document.getElementById("selfInput");
+  if(submitSelf){
+    submitSelf.onclick=()=>{
+      if(input) selfText[key]=input.value;
+      if(input) input.disabled=true;
+      document.getElementById("ans-box").classList.add("show");
+      submitSelf.disabled=true;
+      submitSelf.textContent="已对答案";
     };
   }
   /* 翻页 */
