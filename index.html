@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 你的名字</title>
+    <!-- 引入外部CSS文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <div class="container nav-inner">
+            <div class="nav-logo">你的名字</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>你好，我是XXX</h1>
+            <p>电子信息工程 | 嵌入式开发 | 技术爱好者</p>
+            <a href="#projects" class="btn">查看我的项目</a>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-text">
+                <p>就读于XX大学电子信息工程专业，专注于嵌入式系统、FPGA、智能车开发与物联网应用。</p>
+                <p>熟悉C/C++、Python、Verilog，有竞赛、项目开发与学术论文相关经验。</p>
+            </div>
+            <div class="skill-tags">
+                <span class="tag">C/C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">FPGA/Verilog</span>
+                <span class="tag">STM32</span>
+                <span class="tag">MATLAB</span>
+                <span class="tag">Linux</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目作品 -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">项目作品</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>智能车控制系统</h3>
+                    <p>基于STM32的智能循迹小车，使用PID算法调速，支持红外循迹与蓝牙遥控。</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+                <div class="project-card">
+                    <h3>FPGA智能电子钟</h3>
+                    <p>基于Quartus开发的数字钟，支持摇杆调时、串口校时、陀螺仪翻转熄屏。</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+                <div class="project-card">
+                    <h3>AIoT智能系统</h3>
+                    <p>结合物联网与数字孪生的监控系统，实现远程数据采集与智能控制。</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚/联系 -->
+    <footer id="contact">
+        <div class="container">
+            <p>邮箱：your-email@example.com | GitHub：github.com/你的用户名</p>
+            <p>© 2026 你的名字. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 引入外部JS文件，放在body末尾 -->
+    <script src="script.js"></script>
+</body>
+</html>
