@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传播学概论 · 思考题刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2f35'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%232e7d64' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1c2f35;
+    --ink-soft:#4a5d63;
+    --paper:#f5f4ef;
+    --card:#ffffff;
+    --accent:#2e7d64;
+    --accent-soft:#e3f0ea;
+    --line:#e3e0d6;
+    --wrong:#c0493f;
+    --wrong-soft:#fbeae8;
+    --right:#2e7d64;
+    --right-soft:#e3f0ea;
+    --gold:#b8863b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  header{
+    background:var(--ink);
+    color:#f4f2ec;
+    padding:26px 20px 22px;
+  }
+  .header-inner{max-width:960px;margin:0 auto}
+  header h1{font-size:22px;font-weight:700;letter-spacing:.5px}
+  header p{margin-top:6px;font-size:13.5px;color:#c3cfd1}
+  .stat-row{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;
+  }
+  .stat{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;padding:8px 14px;font-size:13px;
+  }
+  .stat b{font-size:16px;color:#fff;margin-right:4px}
+  .toolbar{
+    max-width:960px;margin:18px auto 0;padding:0 20px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  }
+  .chip{
+    border:1px solid var(--line);background:var(--card);
+    color:var(--ink-soft);border-radius:999px;padding:7px 14px;
+    font-size:13px;cursor:pointer;transition:all .15s;
+    user-select:none;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .toolbar .spacer{flex:1}
+  .reset-btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;
+  }
+  .reset-btn:hover{border-color:var(--wrong);color:var(--wrong)}
+  main{max-width:720px;margin:22px auto 70px;padding:0 20px}
+  .progress-wrap{margin-bottom:14px}
+  .q-progress{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+  .q-progress b{color:var(--ink);font-size:15px}
+  .progress-track{height:6px;background:#e7e4da;border-radius:999px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 20px 20px;margin-bottom:18px;
+    box-shadow:0 2px 8px rgba(28,47,53,.07);
+  }
+  .card-head{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .chapter-label{font-size:12.5px;color:var(--ink-soft);margin-right:auto}
+  .q-no{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+  .tag{
+    font-size:11.5px;padding:2px 9px;border-radius:6px;
+    background:var(--accent-soft);color:var(--accent);font-weight:600;
+  }
+  .tag.term{background:#f0e9dc;color:var(--gold)}
+  .tag.blank{background:#e7edf5;color:#3d618f}
+  .tag.qa{background:#f3e9ef;color:#8f4d72}
+  .tag.essay{background:#fbeee6;color:#b5652f}
+  .q-text{font-size:15px;font-weight:500}
+  .q-text .blank-slot{
+    display:inline-block;min-width:64px;border-bottom:1.5px solid var(--accent);
+    color:var(--accent);font-weight:600;text-align:center;
+  }
+  .options{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    cursor:pointer;font-size:14px;transition:all .15s;
+  }
+  .opt:hover{border-color:var(--accent);background:#fafbf9}
+  .opt.disabled{cursor:default}
+  .opt.disabled:hover{background:var(--card)}
+  .opt-key{
+    flex:0 0 22px;height:22px;border:1.5px solid var(--line);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--ink-soft);
+  }
+  .opt.correct{background:var(--right-soft);border-color:var(--right)}
+  .opt.correct .opt-key{background:var(--right);border-color:var(--right);color:#fff}
+  .opt.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+  .opt.wrong .opt-key{background:var(--wrong);border-color:var(--wrong);color:#fff}
+  .opt.dim{opacity:.55}
+  .answer-box{
+    margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;
+    font-size:14px;color:var(--ink-soft);display:none;
+  }
+  .answer-box.show{display:block}
+  .answer-box .ans-label{font-weight:700;color:var(--ink);margin-bottom:4px}
+  .answer-box .ans-content{white-space:pre-wrap}
+  .toggle-btn{
+    margin-top:12px;border:1px solid var(--accent);background:var(--accent-soft);
+    color:var(--accent);border-radius:9px;padding:7px 14px;font-size:13px;cursor:pointer;
+  }
+  .toggle-btn:hover{background:#d6e8e0}
+  .hint{font-size:12.5px;color:#9aa7aa;margin-top:8px}
+  .term-name{font-size:15.5px;font-weight:700}
+  .nav-row{display:flex;gap:10px;margin-top:4px}
+  .nav-btn{
+    flex:1;border:1px solid var(--line);background:var(--card);border-radius:11px;
+    padding:13px 16px;font-size:14px;cursor:pointer;color:var(--ink);transition:all .15s;
+  }
+  .nav-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  .nav-btn:disabled{opacity:.38;cursor:default}
+  .nav-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nav-btn.primary:hover:not(:disabled){background:#266953;color:#fff}
+  .empty{text-align:center;color:var(--ink-soft);padding:50px 0;font-size:14px}
+  footer{max-width:960px;margin:0 auto;padding:20px;color:#9aa7aa;font-size:12px;text-align:center}
+  @media (max-width:600px){
+    header{padding:20px 16px 18px}
+    header h1{font-size:19px}
+    main,.toolbar{padding-left:16px;padding-right:16px}
+    .card{padding:15px 14px}
+    .q-text{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>传播学概论 · 思考题刷题</h1>
+    <p>依据《24级文管传播思考题》整理，共七章，含名词、填空、选择、问答与论述</p>
+    <div class="stat-row">
+      <div class="stat">题目总数 <b id="statTotal">0</b></div>
+      <div class="stat">已答选择 <b id="statAnswered">0</b></div>
+      <div class="stat">正确率 <b id="statRate">—</b></div>
+    </div>
+  </div>
+</header>
+<div class="toolbar" id="toolbar"></div>
+<main id="main"></main>
+<footer>选择题参考答案依据传播学通用教材标注，填空与名词答案以课程教材为准。</footer>
+
+<script>
+/* ============ 题库数据 ============ */
+/* type: term 名词 | blank 填空 | choice 选择 | qa 问答 | essay 论述 */
+const DATA = [
+{
+  chapter:"第一章 传播与传播学",
+  terms:[
+    {name:"社会传播",answer:""},
+    {name:"社会信息",answer:""},
+    {name:"补偿性媒介",answer:""},
+    {name:"传播学",answer:""},
+    {name:"传播者",answer:""},
+    {name:"受传者",answer:""},
+    {name:"媒介",answer:""},
+    {name:"反馈",answer:""},
+    {name:"5W模式",answer:""},
+    {name:"讯息",answer:""}
+  ],
+  blanks:[
+    {q:"语言产生之前，人类动物状态的传播也被称为前语言传播时代；语言的产生标志着从动物传播到人类传播的重大飞跃，语言产生的根本动力是<span class='blank-slot'></span>。",answer:"劳动"},
+    {q:"<span class='blank-slot'></span>的出现是人类传播史上第一座里程碑，<span class='blank-slot'></span>的发明是人类传播史上第二大里程碑。",answer:"口语；文字"},
+    {q:"<span class='blank-slot'></span>是人类最初始、最重要、最基本的媒介；<span class='blank-slot'></span>是人类掌握的第一套体外化符号系统。",answer:"口语；文字"},
+    {q:"印刷传播的优势：信息的大量复制、<span class='blank-slot'></span>。",answer:"批量生产"},
+    {q:"大众化电子传播三次飞跃：20世纪初的<span class='blank-slot'></span>、20世纪中期的<span class='blank-slot'></span>、20世纪末的<span class='blank-slot'></span>；1998年联合国教科文组织将网络命名为“<span class='blank-slot'></span>”。",answer:"广播；电视；网络；第四媒体"},
+    {q:"传播学大致孕育于20世纪初至40年代，形成于20世纪中叶，诞生地是<span class='blank-slot'></span>。",answer:"美国"},
+    {q:"施拉姆称为“四大奠基学者”的是：拉斯威尔、<span class='blank-slot'></span>、霍夫兰、拉扎斯菲尔德。",answer:"卢因"},
+    {q:"拉斯威尔总结社会传播三项功能：环境监控、<span class='blank-slot'></span>、文化传承；提出了<span class='blank-slot'></span>传播模式；1948年代表作《<span class='blank-slot'></span>》。",answer:"社会协调；5W；传播在社会中的结构与功能"},
+    {q:"卢因提出传播中的“<span class='blank-slot'></span>”（gatekeeper）概念。",answer:"把关人"},
+    {q:"霍夫兰毕生研究都集中在<span class='blank-slot'></span>这一问题上。",answer:"态度改变"},
+    {q:"拉扎斯菲尔德是“<span class='blank-slot'></span>”理论的提出者。",answer:"两级传播"},
+    {q:"施拉姆被誉为“<span class='blank-slot'></span>”。",answer:"传播学之父"},
+    {q:"我国学者陈力丹将马克思恩格斯的传播观概括为“<span class='blank-slot'></span>理论”。",answer:"精神交往"},
+    {q:"信息科学的“三论”：信息论、<span class='blank-slot'></span>、系统论。",answer:"控制论"}
+  ],
+  choices:[
+    {q:"关于传播学的经验学派，以下表述正确的是：",options:[
+      {k:"A",t:"主要指以美国学者为代表的传统学派"},
+      {k:"B",t:"方法上坚持经验性的实证研究立场"},
+      {k:"C",t:"在方向上坚持实用主义的研究目的"},
+      {k:"D",t:"强调运用实地调查、内容分析、心理实验等方法研究传播效果"},
+      {k:"E",t:"体现出定量研究、微观研究的特色"}
+    ],answer:["A","B","C","D","E"],note:"经验学派以美国为代表，重实证、定量、微观与实用主义。"},
+    {q:"关于传播学的批判学派，以下表述正确的是：",options:[
+      {k:"A",t:"于20世纪60年代在欧洲兴起"},
+      {k:"B",t:"倾向于以思辨性方法考察社会现象"},
+      {k:"C",t:"强调宏观研究"},
+      {k:"D",t:"将大众传播视为社会结构组成部分，从社会学、政治学、文化学乃至哲学角度综合探讨社会与传播的关系"},
+      {k:"E",t:"强调定性研究"}
+    ],answer:["A","B","C","D","E"],note:"批判学派源于欧洲，重思辨、定性与宏观批判。"},
+    {q:"关于人类利用传播媒介的历史，正确的是：",options:[
+      {k:"A",t:"新媒介与既有媒介是不断叠加的发展过程"},
+      {k:"B",t:"新媒介出现、更新的速度越来越快"},
+      {k:"C",t:"新媒介时空突破的能力越来越强"},
+      {k:"D",t:"媒介发展的历史是新媒介取代旧媒介、旧媒介日渐消亡的历史"}
+    ],answer:["A","B","C"],note:"媒介是叠加并存而非简单取代，旧媒介并未消亡。"},
+    {q:"传播者决定着：",options:[
+      {k:"A",t:"传播活动的存在和发展"},
+      {k:"B",t:"信息内容的质量"},
+      {k:"C",t:"信息内容的数量"},
+      {k:"D",t:"信息内容的流向"},
+      {k:"E",t:"信息反馈的速度"}
+    ],answer:["A","B","C","D"],note:"反馈速度主要受受传者与渠道影响，不属于传播者决定项。"}
+  ],
+  qa:[
+    {q:"什么是信息？什么是社会信息？"},
+    {q:"社会信息与自然界其他信息的异同？"},
+    {q:"社会传播的特征？"},
+    {q:"社会传播的共通性（传受双方共通的意义空间）是什么意思？"},
+    {q:"人类传播的发展进程经历了哪四个阶段？"},
+    {q:"口语传播的局限性？"},
+    {q:"文字传播的意义和局限？"},
+    {q:"你认为印刷传播开始于什么时候？为什么？"},
+    {q:"电子传播的意义？"},
+    {q:"美国传播学家 A·哈特把有史以来的传播媒介分为三类，简述之。"},
+    {q:"传播活动的五大构成要素？"}
+  ],
+  essay:[]
+},
+{
+  chapter:"第二章 传播类型",
+  terms:[
+    {name:"人内传播",answer:""},
+    {name:"人际传播",answer:""},
+    {name:"组织传播",answer:""},
+    {name:"集合行为",answer:""},
+    {name:"群体压力",answer:""},
+    {name:"流言",answer:""},
+    {name:"大众传播",answer:""},
+    {name:"融媒体",answer:""},
+    {name:"拟态环境",answer:""}
+  ],
+  blanks:[
+    {q:"<span class='blank-slot'></span>是人类最基本的传播活动，是人类一切传播活动的基础。",answer:"人内传播"},
+    {q:"人内传播的基本过程包括感觉、知觉、表象、概念、判断、<span class='blank-slot'></span>，还伴随人的感情和复杂心理活动。",answer:"推理"},
+    {q:"<span class='blank-slot'></span>是一种最典型的社会传播活动，也是人与人社会关系的直接体现，是组织传播和大众传播的基础。",answer:"人际传播"},
+    {q:"“镜中我”理论的提出者是<span class='blank-slot'></span>。",answer:"库利"},
+    {q:"以企业为例，组织外传播活动主要有：公关宣传、<span class='blank-slot'></span>、企业标识系统宣传等。",answer:"广告宣传"},
+    {q:"近代大众传播的起点以19世纪30年代“<span class='blank-slot'></span>”出现为标志；1833年<span class='blank-slot'></span>创办《纽约太阳报》。",answer:"便士报；本杰明·戴"},
+    {q:"<span class='blank-slot'></span>虽不是大众传播，但它为大众传播提供了快速有效的传播手段。",answer:"电报"},
+    {q:"<span class='blank-slot'></span>是人类历史上第一次进入家庭的大众化电子媒介。",answer:"广播"},
+    {q:"集合行为产生的条件：结构性压力、<span class='blank-slot'></span>、传播机制非正常化。",answer:"触发性事件"},
+    {q:"集合行为的“信息流”其主要形式是<span class='blank-slot'></span>（rumor）。",answer:"流言"}
+  ],
+  choices:[
+    {q:"关于人内传播，以下说法正确的是：",options:[
+      {k:"A",t:"人内传播过程不是孤立的内在处理过程"},
+      {k:"B",t:"本质是人的意识对社会实践活动的反映，具有鲜明的社会性和实践性"},
+      {k:"C",t:"对外部世界的反应是一种积极能动的行为"},
+      {k:"D",t:"是人类最基本的传播活动，是其他各种传播活动的基础"},
+      {k:"E",t:"人内传播过程是完全孤立的内在处理过程"}
+    ],answer:["A","B","C","D"],note:"人内传播具有社会性与实践性，并非完全孤立。"},
+    {q:"人际传播的动机有：",options:[
+      {k:"A",t:"获得信息、认识与控制环境"},
+      {k:"B",t:"建立与他人的社会协作关系"},
+      {k:"C",t:"实现自我认知"},
+      {k:"D",t:"实现相互认知"},
+      {k:"E",t:"满足情感沟通需求及基于人的社会性的精神和心理需求"}
+    ],answer:["A","B","C","D","E"],note:""},
+    {q:"关于群体传播，下面说法正确的是：",options:[
+      {k:"A",t:"群体意识是在群体传播的过程中形成的"},
+      {k:"B",t:"群体传播信息流量大、互动性强、成员参与度高，群体意识合意基础更好"},
+      {k:"C",t:"群体规范的作用在于排除群体偏离性意见"},
+      {k:"D",t:"外部说服与群体规范一致时，群体规范可加强和扩大说服效果"},
+      {k:"E",t:"外部说服与群体规范不一致时，群体规范可阻碍、减弱说服效果"}
+    ],answer:["A","B","C","D","E"],note:""},
+    {q:"人们是否会从众，受哪些因素影响？",options:[
+      {k:"A",t:"所处群体的一致性、凝聚力"},
+      {k:"B",t:"刺激物的性质"},
+      {k:"C",t:"利益相关度"},
+      {k:"D",t:"个体的个性特质"},
+      {k:"E",t:"个体的文化背景"}
+    ],answer:["A","B","C","D","E"],note:""},
+    {q:"关于从众行为的利与弊，下面说法正确的是：",options:[
+      {k:"A",t:"导致个性消失"},
+      {k:"B",t:"扼杀创新"},
+      {k:"C",t:"有助于社会主流文化的延续"},
+      {k:"D",t:"有助于个人更好地适应社会"},
+      {k:"E",t:"可以利用这种心理引发良性的从众效应"}
+    ],answer:["A","B","C","D","E"],note:"A、B为弊，C、D、E为利。"},
+    {q:"关于组织传播的不同媒介形式，说法正确的是：",options:[
+      {k:"A",t:"文件、报告、信件等书面形式保真性强、更为正式，但速度慢"},
+      {k:"B",t:"会议形式传播面积大，但过多过滥会影响组织工作效率"},
+      {k:"C",t:"电话形式简便、灵活、快捷、双向互动；口头信息易失真变形"},
+      {k:"D",t:"内部报刊除工作指导意义外，还可营造人文氛围、活跃成员生活"}
+    ],answer:["A","B","C","D"],note:""},
+    {q:"关于集合行为中的传播机制，下列说法正确的是：",options:[
+      {k:"A",t:"参与者通常保持高密度接触、处于昂奋激动状态，极易受到暗示机制影响"},
+      {k:"B",t:"处于高度暗示状态，情绪极易感染"},
+      {k:"C",t:"危机状态下的模仿更多表现为基于安全本能的无意识模仿"},
+      {k:"D",t:"破坏性行为的模仿部分基于“匿名性”原理"},
+      {k:"E",t:"集合行为的“信息流”主要形式是流言"}
+    ],answer:["A","B","C","D","E"],note:""},
+    {q:"集合行为中信息流的特异点：",options:[
+      {k:"A",t:"快速增殖：以“演讲”形式传播"},
+      {k:"B",t:"变形和奇异回流现象"},
+      {k:"C",t:"伴随大量谣言"}
+    ],answer:["A","B","C"],note:""},
+    {q:"关于互联网传播，以下表述正确的是：",options:[
+      {k:"A",t:"互联网传播属于人际传播"},
+      {k:"B",t:"互联网传播属于群体传播"},
+      {k:"C",t:"互联网传播属于大众传播"},
+      {k:"D",t:"互联网是一个复杂的信息传播平台"}
+    ],answer:["D"],note:"互联网融合了人际、群体、大众等多种传播形态，是复杂平台。"}
+  ],
+  qa:[
+    {q:"简述米德的“主我与客我”理论的主要观点。"},
+    {q:"面对面的人际传播有何特点与局限？结合实际谈谈，人们利用微信、QQ等互联网社交平台进行的人际传播有什么新特点。"},
+    {q:"简述人际传播的动机。"},
+    {q:"简述“镜中我”理论的主要观点。"},
+    {q:"简述群体传播与群体意识之间的关系。"},
+    {q:"什么是从众？从众的动机是什么？"},
+    {q:"简述集合行为产生的条件。"},
+    {q:"流言的特点？随着传播技术发展而出现的网络流言，有哪些新的特点？"},
+    {q:"考察流言发生与传播常采用印度心理学家巴萨德的公式 R=I×A×U，简释其含义。"},
+    {q:"简述集合行为中信息流的特异点。"},
+    {q:"大众传播的特点？大众传播的主要功能？"},
+    {q:"怎样理解拉扎斯菲尔德提出的大众传播的“麻醉作用”？"},
+    {q:"什么是拟态环境？如何理解拟态环境的环境化？"}
+  ],
+  essay:[]
+},
+{
+  chapter:"第三章 传播控制",
+  terms:[
+    {name:"把关人",answer:"把关人又称守门人，这一专业术语是心理学家卢因提出的。把关人是指在采集、制作、传播信息的过程中，对各个环节及决策发生影响的人或机构。把关人对信息有检查、加工、评价、导向的功能。"},
+    {name:"把关理论",answer:"最早由心理学家卢因提出。把关理论认为信息总是沿着包含有“门区”的某些渠道流动，在门区，或是根据一些公认的规定、规范，或是根据把关人的个人意见，对信息是否被允许进入渠道或继续在渠道里流动作出决定。把关是一个信息控制的过程。"}
+  ],
+  blanks:[],
+  choices:[],
+  qa:[],
+  essay:[]
+},
+{
+  chapter:"第四章 符号与传播",
+  terms:[
+    {name:"符号",answer:""},
+    {name:"死线抽象",answer:""}
+  ],
+  blanks:[
+    {q:"我们将声音语言和文字并称为<span class='blank-slot'></span>体系。",answer:"语言符号"},
+    {q:"哲学家维特根斯坦在《哲学研究》提出语言符号的功能：传播信息、<span class='blank-slot'></span>、指导行动。",answer:"表达情感"},
+    {q:"体语的特点：伴随性、协同性、<span class='blank-slot'></span>、可信性。",answer:"通义性"},
+    {q:"非语言符号的功能：传播态度与情绪、<span class='blank-slot'></span>、替代语言符号。",answer:"辅助语言传播"},
+    {q:"非语言符号辅助语言传播的作用，具体表现为补充、强调、重复、<span class='blank-slot'></span>语言传播。",answer:"调节"}
+  ],
+  choices:[
+    {q:"信号的特征：",options:[
+      {k:"A",t:"信号与其表示的对象物之间具有自然的因果性"},
+      {k:"B",t:"信号与所表示的对象物间通常有一对一的固定对应关系"},
+      {k:"C",t:"信号必须是人工符号，是人类创造物"},
+      {k:"D",t:"信号不仅能够表示具体事物，而且能够表达观念、思想等抽象事物"},
+      {k:"E",t:"信号不是遗传的，而是通过传统、通过学习来继承的"}
+    ],answer:["A","B"],note:"C、D、E属于象征符的特征，而非信号。"},
+    {q:"象征符的特征：",options:[
+      {k:"A",t:"象征符与其表示的对象物之间具有自然的因果性"},
+      {k:"B",t:"象征符与所表示的对象物间通常有一对一的固定对应关系"},
+      {k:"C",t:"象征符必须是人工符号，是人类创造物"},
+      {k:"D",t:"象征符不仅能够表示具体事物，而且能够表达观念、思想等抽象事物"},
+      {k:"E",t:"象征物不是遗传的，而是通过传统、通过学习来继承的"}
+    ],answer:["C","D","E"],note:"A、B属于信号的特征。"}
+  ],
+  qa:[
+    {q:"语言符号的特点。"},
+    {q:"简释语言符号的任意性。"},
+    {q:"如何理解符号意义的暧昧性？"},
+    {q:"语言表达事物是有局限的，以柯日布斯基为代表的普通语义学学者梳理出的“语言陷阱”有哪些？"},
+    {q:"普通语义学梳理出的语言失当现象有哪些？简释之。"},
+    {q:"早川一荣认为，运用语言符号有三种形式，哪三种？简释之。"}
+  ],
+  essay:[]
+},
+{
+  chapter:"第五章 传播媒介",
+  terms:[
+    {name:"传播媒介",answer:""}
+  ],
+  blanks:[
+    {q:"传播媒介的构成要素：<span class='blank-slot'></span>、符号、信息。",answer:"物质实体"},
+    {q:"传播媒介的总体特点：实体性、中介性、<span class='blank-slot'></span>、还原性。",answer:"负载性"},
+    {q:"英尼斯开创媒介技术学派先河，著有《帝国与传播》《<span class='blank-slot'></span>》；他认为任何媒介都有时间偏向或<span class='blank-slot'></span>偏向。",answer:"传播的偏倚；空间"},
+    {q:"麦克卢汉最早提出“<span class='blank-slot'></span>”概念；他的三个基本观点：媒介是人的延伸、<span class='blank-slot'></span>、媒介冷热论。",answer:"地球村；媒介即讯息"},
+    {q:"梅罗维茨的媒介情境论，是英尼斯、麦克卢汉的媒介理论与<span class='blank-slot'></span>的情境理论的有机融合。",answer:"戈夫曼"}
+  ],
+  choices:[],
+  qa:[
+    {q:"媒介分析的标准有哪些？"},
+    {q:"请列出施拉姆的“媒介选择的或然率公式”，并结合实际谈谈自己的理解。"},
+    {q:"按照英尼斯的观点，偏倚空间的媒介有何特点？对人类社会会有何影响？"},
+    {q:"按照英尼斯的观点，偏倚时间的媒介有何特点？对人类社会会有何影响？"},
+    {q:"如何理解麦克卢汉的“媒介是人体的延伸”？"},
+    {q:"如何理解麦克卢汉的“媒介即讯息”？结合实际谈谈自己的理解。"},
+    {q:"结合实际谈一谈媒介技术进步会给我们以及我们的世界带来哪些变化？"},
+    {q:"梅罗维茨认为“情境应被视为信息系统”，你是如何理解的？"},
+    {q:"怎样理解梅罗维茨的“电子媒介促成了不同情境的整合”？试举例加以说明。"},
+    {q:"简述网络媒介的特征。"}
+  ],
+  essay:[]
+},
+{
+  chapter:"第六章 受众研究",
+  terms:[
+    {name:"选择性注意",answer:""},
+    {name:"选择性理解",answer:""},
+    {name:"选择性记忆",answer:""},
+    {name:"威信效应",answer:""},
+    {name:"“名片”效应",answer:""},
+    {name:"“自己人”效应",answer:""},
+    {name:"晕轮效应",answer:""},
+    {name:"投射效应",answer:""},
+    {name:"门槛效应",answer:""},
+    {name:"拆屋效应",answer:""},
+    {name:"超限效应",answer:""}
+  ],
+  blanks:[
+    {q:"“使用与满足”研究起源于20世纪<span class='blank-slot'></span>年代。",answer:"40"},
+    {q:"受众对讯息的选择行为，按心理过程分为三个环节：选择性注意、<span class='blank-slot'></span>、选择性记忆。",answer:"选择性理解"},
+    {q:"传播者威信的高低与受众被影响的程度之间存在某种<span class='blank-slot'></span>的关系。",answer:"正比"},
+    {q:"德弗勒归纳的四种受众理论：个人差异论、<span class='blank-slot'></span>、社会关系论、文化规范论。",answer:"社会类型论"},
+    {q:"个人差异论以<span class='blank-slot'></span>学为依据；社会类型论则以<span class='blank-slot'></span>学为基础。",answer:"心理；社会"}
+  ],
+  choices:[
+    {q:"关于“名片”效应，下列说法正确的是：",options:[
+      {k:"A",t:"作用在于消除受众防范心理"},
+      {k:"B",t:"形成良好沟通氛围"},
+      {k:"C",t:"使用前应做好调查了解"},
+      {k:"D",t:"使用前应摸准受众的预存立场和基本态度"}
+    ],answer:["A","B","C","D"],note:""},
+    {q:"德弗勒认为“受众成员心理或认识结构上的个人差异，是影响他们对媒介的注意力以及对媒介所讨论的问题和事物所采取行为的关键因素”，这种观点属于哪种受众理论？",options:[
+      {k:"A",t:"个人差异论"},{k:"B",t:"社会类型论"},{k:"C",t:"社会关系论"},{k:"D",t:"文化规范论"}
+    ],answer:["A"],note:"强调个体心态与性格差异，对应个人差异论。"},
+    {q:"受众是可以分类的，某一社会类型的受众对同一讯息会有大体一致的反应。这种观点属于哪种受众理论？",options:[
+      {k:"A",t:"个人差异论"},{k:"B",t:"社会类型论"},{k:"C",t:"社会关系论"},{k:"D",t:"文化规范论"}
+    ],answer:["B"],note:""},
+    {q:"认为“个人间复杂的社会关系极大地限制和约束着传播效果”，这属于哪种受众理论？",options:[
+      {k:"A",t:"个人差异论"},{k:"B",t:"社会类型论"},{k:"C",t:"社会关系论"},{k:"D",t:"文化规范论"}
+    ],answer:["C"],note:""},
+    {q:"“传媒长期倡导或反对某种观念，实际上就为社会树立了某种文化规范，人们一旦认同这种规范，规范反过来就会影响人们对媒介内容的选择和接受”。这属于哪种受众理论？",options:[
+      {k:"A",t:"个人差异论"},{k:"B",t:"社会类型论"},{k:"C",t:"社会关系论"},{k:"D",t:"文化规范论"}
+    ],answer:["D"],note:""},
+    {q:"受众对信息的选择心理机制中，最容易突破的是：",options:[
+      {k:"A",t:"选择性注意"},{k:"B",t:"选择性理解"},{k:"C",t:"选择性记忆"},{k:"D",t:"选择性内容"}
+    ],answer:["A"],note:"注意处于选择过程最前端，最易被突破。"},
+    {q:"受众对信息的选择心理机制中，最难突破的是：",options:[
+      {k:"A",t:"选择性注意"},{k:"B",t:"选择性理解"},{k:"C",t:"选择性记忆"},{k:"D",t:"选择性内容"}
+    ],answer:["C"],note:"记忆处于选择过程最末端，最难被改变。"},
+    {q:"关于“使用与满足”研究的基本观点，正确的是：",options:[
+      {k:"A",t:"人们接触媒介都是基于一些基本需求进行的"},
+      {k:"B",t:"受众面对大众传播并不是被动的，而是主动选择自己偏爱的和所需要的媒介内容与讯息"},
+      {k:"C",t:"不同受众可以通过同一个媒介讯息满足不同需要、达到不同目的"},
+      {k:"D",t:"不同受众接触同一种媒介讯息时，所获得的需要满足是完全相同的"},
+      {k:"E",t:"人使用媒介说到底只是为了满足其需要而已"}
+    ],answer:["A","B","C"],note:"D与C矛盾；E表述过于绝对。"},
+    {q:"下面对于“使用与满足”研究的评价，正确的是：",options:[
+      {k:"A",t:"开创了从受众角度出发考察大众传播过程的先河"},
+      {k:"B",t:"强调了受众选择的主动性，揭示了媒介使用形态的多样性"},
+      {k:"C",t:"否定了早期的“魔弹论”，对“有限效果论”也是一种纠正"},
+      {k:"D",t:"过于强调社会条件和社会结构因素的影响，未深入考察个人的和心理的因素"},
+      {k:"E",t:"脱离传媒内容的生产和提供过程，单纯考察受众的媒介接触行为，不能全面揭示受众与传媒的社会关系"}
+    ],answer:["A","B","C","E"],note:"D表述相反：该研究偏重个人心理因素，忽视社会结构因素。"}
+  ],
+  qa:[
+    {q:"简述“使用与满足”研究的基本观点。"},
+    {q:"影响注意的因素有哪些？"},
+    {q:"影响理解的因素有哪些？"},
+    {q:"影响记忆的因素有哪些？"},
+    {q:"常见的受众心理效应有哪些？简释之。"}
+  ],
+  essay:[
+    {q:"试述受众的选择心理。"},
+    {q:"网络等新媒介技术不断发展，微信、抖音、头条等平台自媒体越来越多，请结合实际谈一谈当代受众主动性、能动性的具体体现。"}
+  ]
+},
+{
+  chapter:"第七章 效果研究",
+  terms:[
+    {name:"魔弹论",answer:""},
+    {name:"传播流",answer:""},
+    {name:"伊里调查",answer:""},
+    {name:"两级传播",answer:""},
+    {name:"意见领袖",answer:""},
+    {name:"休眠效果（假寐效果）",answer:""},
+    {name:"免疫效果（接种效果）",answer:""},
+    {name:"警钟效果（恐惧效果）",answer:""},
+    {name:"单面提示法",answer:""},
+    {name:"双面提示法",answer:""},
+    {name:"“明示法”",answer:""},
+    {name:"“暗示法”",answer:""},
+    {name:"理智型劝服",answer:""},
+    {name:"情感性劝服",answer:""},
+    {name:"反复法",answer:""},
+    {name:"属性议程设置",answer:""}
+  ],
+  blanks:[
+    {q:"“议程设置功能”理论的提出者是：麦库姆斯和<span class='blank-slot'></span>。",answer:"唐纳德·肖"},
+    {q:"德国女社会学家伊丽莎白·诺尔—诺依曼的“<span class='blank-slot'></span>”理论，从社会心理学角度研究舆论与大众传媒的关系。",answer:"沉默的螺旋"},
+    {q:"美国学者 G·格伯纳为代表的“<span class='blank-slot'></span>”（培养分析/教化分析/涵化分析）理论研究。",answer:"培养"},
+    {q:"1970年，蒂奇诺等人在《大众传播流动和知识差距增长》一文中提出了“<span class='blank-slot'></span>”的概念。",answer:"知识沟"}
+  ],
+  choices:[
+    {q:"传播效果的三个层面是指：",options:[
+      {k:"A",t:"认知层面上的效果"},
+      {k:"B",t:"心理和态度层面上的效果"},
+      {k:"C",t:"行动层面上的效果"},
+      {k:"D",t:"长期效果"},
+      {k:"E",t:"短期效果"}
+    ],answer:["A","B","C"],note:"D、E是效果的时间跨度划分，不是层面。"},
+    {q:"20世纪初至30年代，普遍的大众传播效果观是：",options:[
+      {k:"A",t:"魔弹论"},{k:"B",t:"有限效果观"},{k:"C",t:"适度效果观"},{k:"D",t:"条件效果观"}
+    ],answer:["A"],note:"早期认为传媒威力强大，受众如靶子中弹。"},
+    {q:"20世纪40至60年代，传播流研究的大众传播效果观是：",options:[
+      {k:"A",t:"魔弹论"},{k:"B",t:"有限效果观"},{k:"C",t:"强大效果观"},{k:"D",t:"条件效果观"}
+    ],answer:["B"],note:"传播流研究揭示了大众传播效果的有限性。"},
+    {q:"20世纪40年代初至60年代传播学研究三个主要研究领域：",options:[
+      {k:"A",t:"“传播流”研究"},
+      {k:"B",t:"说服性传播的效果研究"},
+      {k:"C",t:"“使用与满足”研究"},
+      {k:"D",t:"沉默的螺旋"},
+      {k:"E",t:"培养研究"}
+    ],answer:["A","B","C"],note:"D、E属于后续宏观/强大效果研究。"},
+    {q:"传播流研究的代表性成果：",options:[
+      {k:"A",t:"拉扎斯菲尔德等《人民的选择》"},
+      {k:"B",t:"卡兹等《个人影响》"},
+      {k:"C",t:"罗杰斯《创新与普及》"},
+      {k:"D",t:"克拉帕《大众传播效果》"},
+      {k:"E",t:"戴维森《传播中的第三人效果》"}
+    ],answer:["A","B","C","D"],note:"第三人效果不属于传播流研究成果。"},
+    {q:"“传播流”研究的三部曲是：",options:[
+      {k:"A",t:"《人民的选择》"},{k:"B",t:"《个人影响》"},{k:"C",t:"《创新与普及》"},
+      {k:"D",t:"《大众传播效果》"},{k:"E",t:"《传播中的第三人效果》"}
+    ],answer:["A","B","C"],note:""},
+    {q:"1940年美国总统选举年，拉扎斯菲尔德等人考察竞选宣传对选举结果的影响，后所做的调查研究报告是：",options:[
+      {k:"A",t:"《人民的选择》"},{k:"B",t:"《个人影响》"},{k:"C",t:"《创新与普及》"},{k:"D",t:"《大众传播效果》"}
+    ],answer:["A"],note:"伊里调查成果即《人民的选择》。"},
+    {q:"《人民的选择》中，拉扎斯菲尔德提出了哪些理论假说和观点？",options:[
+      {k:"A",t:"政治既有倾向假说"},
+      {k:"B",t:"选择性接触假说"},
+      {k:"C",t:"两级传播和意见领袖"},
+      {k:"D",t:"影响大众传播效果的“中介因素”"},
+      {k:"E",t:"传播流可以分为信息流和影响流两个方面"}
+    ],answer:["A","B","C","D"],note:"E是罗杰斯在《创新与普及》中提出的划分。"},
+    {q:"卡兹等人《个人影响》提出的制约和影响大众传播效果的“中介因素”主要有四种：",options:[
+      {k:"A",t:"选择性接触机制"},
+      {k:"B",t:"媒介本身的特性"},
+      {k:"C",t:"讯息内容"},
+      {k:"D",t:"受众本身的性质"},
+      {k:"E",t:"受众接收信息的时间地点"}
+    ],answer:["A","B","C","D"],note:""},
+    {q:"《创新与普及》的作者是美国农村社会学家：",options:[
+      {k:"A",t:"罗杰斯"},{k:"B",t:"卡兹"},{k:"C",t:"霍夫兰"},{k:"D",t:"拉扎斯菲尔德"}
+    ],answer:["A"],note:""},
+    {q:"是谁将大众传播过程的传播流分为“信息流”和“影响流”两方面，并认为影响流到达受众的过程是多级的？",options:[
+      {k:"A",t:"罗杰斯"},{k:"B",t:"卡兹"},{k:"C",t:"霍夫兰"},{k:"D",t:"拉扎斯菲尔德"}
+    ],answer:["A"],note:"罗杰斯在《创新与普及》中提出多级传播。"},
+    {q:"关于传播流研究的下列表述，正确的是：",options:[
+      {k:"A",t:"提出了大众传播效果的有限性"},
+      {k:"B",t:"全面探讨了大众传播对人们认知、态度和行动层面的效果"},
+      {k:"C",t:"探讨了态度和行动层面的效果，忽略了大众传播在人们环境认知过程中的作用"},
+      {k:"D",t:"只考察具体传播活动的微观、短期效果，忽略了整个传播事业日常、综合信息活动所产生的宏观、长期、潜移默化的效果"},
+      {k:"E",t:"有学者认为过分强调效果的有限性，会给传播实践带来消极影响"}
+    ],answer:["A","C","D","E"],note:"B与C相反：传播流研究忽视了认知层面。"},
+    {q:"下列哪些会影响信源的可信性？",options:[
+      {k:"A",t:"传播者的诚实可靠"},
+      {k:"B",t:"传播者的客观公正"},
+      {k:"C",t:"接受者的文化程度"},
+      {k:"D",t:"传播者的专业水平"},
+      {k:"E",t:"接受者的经济水平"}
+    ],answer:["A","B","D"],note:"C、E属于受众自身条件，不影响信源可信性。"},
+    {q:"下列对“议程设置功能”理论的评价，正确的是：",options:[
+      {k:"A",t:"从大众传播对受众认知层面的作用入手，重新揭示了大众传媒的有力影响"},
+      {k:"B",t:"“从事环境再构成作业的机构”的观点，把大众传播过程背后的控制问题重新摆在人们面前"},
+      {k:"C",t:"“议程设置功能”理论被学者归类为“有限效果论”"},
+      {k:"D",t:"只强调了媒介“设置”或形成社会议题的一面，而没有涉及反映社会议题的一面"},
+      {k:"E",t:"尽管媒介的议程设置功能强大，但也不能把它的效果绝对化"}
+    ],answer:["A","B","D","E"],note:"议程设置属于宏观/认知层面的有力效果研究，不归入有限效果论。"},
+    {q:"关于“沉默的螺旋”理论的观点，下列符合的有：",options:[
+      {k:"A",t:"舆论的形成是大众传播、人际传播和人们对“意见环境”的认知心理三者相互作用的结果"},
+      {k:"B",t:"经大众传媒强调的意见，易被当作“多数”或“优势”意见认知"},
+      {k:"C",t:"个人意见的表明是一个社会心理过程"},
+      {k:"D",t:"舆论与其说是“公共意见”，不如说是可以或必须“公开的意见”，强调舆论的社会控制作用"},
+      {k:"E",t:"大众传播具有“创造社会现实”的力量，强调大众传播强大的社会效果和影响"}
+    ],answer:["A","B","C","D","E"],note:""},
+    {q:"关于培养研究的研究观点，以下符合的是：",options:[
+      {k:"A",t:"电视节目中充斥的暴力内容增大了人们对现实社会环境危险程度的判断"},
+      {k:"B",t:"大众传媒提示的“象征性现实”对人们认识和理解现实世界发挥着巨大影响"},
+      {k:"C",t:"受大众传媒某些倾向性影响，人们心目中的“主观现实”与客观现实之间出现很大偏离"},
+      {k:"D",t:"“培养分析”尤其强调电视媒介在形成“共识”中的作用"},
+      {k:"E",t:"大众传媒的特定倾向，是通过“报道事实”“提供娱乐”的形式潜移默化发生影响"}
+    ],answer:["A","B","C","D","E"],note:""}
+  ],
+  qa:[
+    {q:"简述魔弹论的核心观点。"},
+    {q:"简述拉扎斯菲尔德等人在《人民的选择》中提出的理论假设。"},
+    {q:"卡兹等人《个人影响》中提出的制约和影响大众传播效果的“中介因素”主要有哪四种，简释之。"},
+    {q:"什么是单面提示法、双面提示法？简述两者的利弊及适用范围。"},
+    {q:"什么是明示法、暗示法？简述两者的利弊及适用范围。"},
+    {q:"简述理智型劝服和情感性劝服的适用范围。"},
+    {q:"简述“议程设置功能”理论的中心观点及其理论特点。"},
+    {q:"“议程设置”的“0/1”效果、“0/1/2”效果和“0/1/2……N”效果分别指的是什么？（简述大众传播议程设置功能的作用机制）"},
+    {q:"什么是“属性议程设置”？"},
+    {q:"评述“议程设置功能”理论的意义与问题（对该理论进行客观评述）。"},
+    {q:"新媒介、自媒体的发展，使大众传播的“议程设置功能”发生哪些变化？面临哪些挑战？结合实际谈谈你的看法。"},
+    {q:"简析“沉默的螺旋”理论的三个基本命题。"},
+    {q:"如何理解“舆论是我们的社会皮肤”这个观点？"},
+    {q:"诺依曼认为，以电视高度普及为特点的现代社会，传媒对人们环境认知活动产生影响有哪三种机制？"},
+    {q:"简述沉默的螺旋理论的舆论观和大众传播效果观。"},
+    {q:"简述培养理论的基本观点。"},
+    {q:"简述“知沟”理论的主要观点。"},
+    {q:"松伯格为哪一理论绘制了示意图？简述该理论的主要观点。"},
+    {q:"简述“上限效果假说”。"},
+    {q:"学者们认为“数字鸿沟”更多体现为新数字媒体接触和使用状况的四种差异，概括为“ABCD”，分别指什么？简述之。"},
+    {q:"谈谈造成“知沟”的原因有哪些？结合实际谈谈如何解决这个问题。"}
+  ],
+  essay:[
+    {q:"结合实际，试述传播效果有哪些影响因素，它们如何影响传播的效果？"}
+  ]
+}
+];
+
+/* ============ 状态与渲染 ============ */
+let filterChapter = "all";
+let filterType = "all";
+let choiceState = {};   // 每题：{selected:[], correct:bool}
+let answeredCount = 0;
+let correctCount = 0;
+let currentIdx = 0;
+let filteredList = [];
+
+const TYPE_META = {
+  term:{label:"名词",cls:"term"},
+  blank:{label:"填空",cls:"blank"},
+  choice:{label:"选择",cls:"choice"},
+  qa:{label:"问答",cls:"qa"},
+  essay:{label:"论述",cls:"essay"}
+};
+
+function flatten(){
+  const list = [];
+  DATA.forEach((ch,ci)=>{
+    ["terms","blanks","choices","qa","essay"].forEach((key,ki)=>{
+      const type = key==="terms"?"term":key==="blanks"?"blank":key==="choices"?"choice":key==="qa"?"qa":"essay";
+      ch[key].forEach((item,idx)=>{
+        list.push({chapter:ch.chapter,chIdx:ci,type,key,idx,...item});
+      });
+    });
+  });
+  return list;
+}
+
+function buildToolbar(){
+  const tb = document.getElementById("toolbar");
+  const chapters = ["all",...DATA.map(c=>c.chapter)];
+  const types = ["all","term","blank","choice","qa","essay"];
+  let html = '<div style="display:flex;flex-wrap:wrap;gap:8px;width:100%">';
+  chapters.forEach(c=>{
+    html += `<button class="chip ${filterChapter===c?"active":""}" data-chapter="${c}">${c==="all"?"全部章节":c}</button>`;
+  });
+  html += '</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%">';
+  types.forEach(t=>{
+    html += `<button class="chip ${filterType===t?"active":""}" data-type="${t}">${t==="all"?"全部题型":TYPE_META[t].label}</button>`;
+  });
+  html += '<div class="spacer"></div>';
+  html += '<button class="reset-btn" id="resetBtn">清空作答记录</button>';
+  html += '</div>';
+  tb.innerHTML = html;
+
+  tb.querySelectorAll("[data-chapter]").forEach(btn=>{
+    btn.onclick=()=>{filterChapter=btn.dataset.chapter;currentIdx=0;buildToolbar();render();};
+  });
+  tb.querySelectorAll("[data-type]").forEach(btn=>{
+    btn.onclick=()=>{filterType=btn.dataset.type;currentIdx=0;buildToolbar();render();};
+  });
+  document.getElementById("resetBtn").onclick=()=>{
+    choiceState={};answeredCount=0;correctCount=0;currentIdx=0;render();updateStat();
+  };
+}
+
+function computeFiltered(){
+  return flatten().filter(q=>{
+    if(filterChapter!=="all" && q.chapter!==filterChapter) return false;
+    if(filterType!=="all" && q.type!==filterType) return false;
+    return true;
+  });
+}
+
+function render(){
+  const main = document.getElementById("main");
+  const all = flatten();
+  filteredList = computeFiltered();
+  if(filteredList.length===0){
+    main.innerHTML = '<div class="empty">当前筛选下暂无题目</div>';
+    updateStat(all.length);
+    return;
+  }
+  if(currentIdx>=filteredList.length) currentIdx=filteredList.length-1;
+  if(currentIdx<0) currentIdx=0;
+  const q=filteredList[currentIdx];
+  const key=`${q.chIdx}-${q.key}-${q.idx}`;
+  const meta=TYPE_META[q.type];
+  const st=choiceState[key];
+  const pct=Math.max(1,Math.round((currentIdx+1)/filteredList.length*100));
+
+  let html="";
+  html += `<div class="progress-wrap">
+    <div class="q-progress"><span>第 <b>${currentIdx+1}</b> / ${filteredList.length} 题</span><span>${pct}%</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  </div>`;
+
+  html += `<div class="card">`;
+  html += `<div class="card-head"><span class="chapter-label">${q.chapter}</span><span class="tag ${meta.cls}">${meta.label}</span></div>`;
+  html += `<div class="q-text">${q.q || q.name}</div>`;
+
+  if(q.type==="choice"){
+    html += `<div class="options">`;
+    q.options.forEach(op=>{
+      let cls="opt";
+      if(st){
+        cls+=" disabled";
+        if(q.answer.includes(op.k)) cls+=" correct";
+        else if(st.selected.includes(op.k)) cls+=" wrong";
+        else cls+=" dim";
+      }
+      html += `<div class="${cls}" data-k="${op.k}">
+        <span class="opt-key">${op.k}</span><span>${op.t}</span></div>`;
+    });
+    html += `</div>`;
+    if(st){
+      html += `<div class="answer-box show"><div class="ans-label">参考答案：${q.answer.join("、")}</div>`;
+      if(q.note) html += `<div class="ans-content">${q.note}</div>`;
+      html += `</div>`;
+    }
+  } else if(q.type==="blank"){
+    html += `<button class="toggle-btn" data-toggle="blank">显示答案</button>`;
+    html += `<div class="answer-box" id="ans-box"><div class="ans-label">参考答案</div><div class="ans-content">${q.answer}</div></div>`;
+  } else if(q.type==="term"){
+    html += `<button class="toggle-btn" data-toggle="term">查看释义</button>`;
+    html += `<div class="answer-box" id="ans-box"><div class="ans-content">${q.answer || "本词条请对照课程教材的名词解释背诵。"}</div></div>`;
+  } else {
+    html += `<button class="toggle-btn" data-toggle="qa">查看答题提示</button>`;
+    html += `<div class="answer-box" id="ans-box"><div class="ans-content">开放题，请结合教材要点与课堂笔记组织作答；可从定义、原因、特点、代表人物/理论、意义评价几个角度展开。</div></div>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="nav-row">
+    <button class="nav-btn" id="prevBtn" ${currentIdx===0?"disabled":""}>上一题</button>
+    <button class="nav-btn primary" id="nextBtn" ${currentIdx===filteredList.length-1?"disabled":""}>下一题</button>
+  </div>`;
+  main.innerHTML=html;
+
+  /* 选择题点击 */
+  main.querySelectorAll(".opt").forEach(el=>{
+    el.onclick=()=>{
+      if(choiceState[key]) return;
+      const opt=el.dataset.k;
+      const prev=choiceState[key]?choiceState[key].selected:[];
+      let selected;
+      if(q.answer.length>1){
+        selected=prev.includes(opt)?prev.filter(x=>x!==opt):[...prev,opt];
+        if(selected.length===0) return;
+      } else {
+        selected=[opt];
+      }
+      const correct=q.answer.every(a=>selected.includes(a)) && selected.every(s=>q.answer.includes(s));
+      choiceState[key]={selected,correct};
+      answeredCount++;
+      if(correct) correctCount++;
+      render();updateStat(all.length);
+    };
+  });
+  /* 答案展开 */
+  const toggle=main.querySelector(".toggle-btn");
+  if(toggle){
+    toggle.onclick=()=>{
+      const box=document.getElementById("ans-box");
+      box.classList.toggle("show");
+      toggle.textContent=box.classList.contains("show")?(toggle.dataset.toggle==="blank"?"隐藏答案":"收起"):"显示答案";
+    };
+  }
+  /* 翻页 */
+  document.getElementById("prevBtn").onclick=()=>{ if(currentIdx>0){currentIdx--;render();window.scrollTo({top:0});} };
+  document.getElementById("nextBtn").onclick=()=>{ if(currentIdx<filteredList.length-1){currentIdx++;render();window.scrollTo({top:0});} };
+  updateStat(all.length);
+}
+
+document.addEventListener("keydown",e=>{
+  if(!filteredList.length) return;
+  if(e.key==="ArrowLeft" && currentIdx>0){currentIdx--;render();window.scrollTo({top:0});}
+  if(e.key==="ArrowRight" && currentIdx<filteredList.length-1){currentIdx++;render();window.scrollTo({top:0});}
+});
+
+function updateStat(total){
+  document.getElementById("statTotal").textContent=total??flatten().length;
+  document.getElementById("statAnswered").textContent=answeredCount;
+  document.getElementById("statRate").textContent=answeredCount?Math.round(correctCount/answeredCount*100)+"%":"—";
+}
+
+buildToolbar();
+render();
+updateStat();
+</script>
+</body>
+</html>
