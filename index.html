@@ -1,94 +1,285 @@
-
-
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>蓝莓😼的个人网站</title>
-    <!-- 引入外部CSS文件 -->
+    <meta name="description" content="蓝莓😼 的个人主页 · 电子信息工程">
+    <title>蓝莓😼 · 个人主页</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4f8f'/%3E%3Cpath d='M3 16 C6 8 10 8 13 16 C16 24 20 24 23 16 C26 8 27 8 29 16' fill='none' stroke='%23f7f6f2' stroke-width='2'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <!-- 导航 -->
-    <nav>
-        <div class="container_nav nav-inner">
-            <div class="nav-logo">
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a class="nav-logo" href="#home">
                 <img src="pingu.jpg" alt="头像" class="nav-avatar">
-                <span>蓝莓😼</span>
-            </div>
-            
-            <ul class="nav-links">
-                <li><a href="#home">首页</a></li>
-                <li><a href="chuanbo.html">传播学</a></li>
-                <li><a href="#about">关于我</a></li>
-                <li><a href="#projects">项目</a></li>
-                <li><a href="#contact">联系</a></li>
-            </ul>
+                <span class="nav-name">蓝莓😼</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">首页</a>
+                <a href="#about">关于我</a>
+                <a href="#projects">项目</a>
+                <a href="#lab">玩具</a>
+                <a href="chuanbo.html">传播学</a>
+                <a href="shujutongxin.html">数据通信</a>
+                <a href="#contact">联系</a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-    </nav>
+    </header>
 
     <!-- 首页 -->
     <section id="home" class="hero">
-        <div class="container">
-            <h1>你好，我是蓝莓😼</h1>
-            <p>xxx | xxx | xxx</p>
-            <a href="#projects" class="btn">查看我的项目</a>
+        <div class="wrap hero-inner">
+            <div class="hero-copy">
+                <p class="eyebrow mono">ELECTRONIC INFORMATION ENGINEERING · 个人主页</p>
+                <h1 class="hero-title">你好，我是蓝莓😼</h1>
+                <p class="hero-sub">学电子信息。喜欢把电路、信号和代码，拼成能真正跑起来的东西。</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn">查看项目 <span class="arr">→</span></a>
+                    <a href="#about" class="btn btn-ghost">关于我</a>
+                </div>
+            </div>
+
+            <!-- 示波器面板 -->
+            <div class="scope-panel" aria-hidden="true">
+                <svg class="scope" viewBox="0 0 360 200" role="img" aria-label="示波器波形">
+                    <g class="scope-grid">
+                        <line x1="45" y1="0" x2="45" y2="200"/>
+                        <line x1="90" y1="0" x2="90" y2="200"/>
+                        <line x1="135" y1="0" x2="135" y2="200"/>
+                        <line x1="180" y1="0" x2="180" y2="200"/>
+                        <line x1="225" y1="0" x2="225" y2="200"/>
+                        <line x1="270" y1="0" x2="270" y2="200"/>
+                        <line x1="315" y1="0" x2="315" y2="200"/>
+                        <line x1="0" y1="40" x2="360" y2="40"/>
+                        <line x1="0" y1="80" x2="360" y2="80"/>
+                        <line x1="0" y1="120" x2="360" y2="120"/>
+                        <line x1="0" y1="160" x2="360" y2="160"/>
+                    </g>
+                    <path class="scope-trace" d="M0,100 C30,40 60,40 90,100 C120,160 150,160 180,100 C210,40 240,40 270,100 C300,160 330,160 360,100"/>
+                    <circle class="scope-cursor" cx="225" cy="40" r="4"/>
+                </svg>
+                <div class="scope-meta mono">
+                    <span>CH1 · 1.00 V/div</span>
+                    <span>TIME · 1.00 ms/div</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- 关于我 -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">关于我</h2>
-            <div class="about-text">
-                <p>xxx</p>
-                <p>xxx</p>
+    <section id="about" class="section">
+        <div class="wrap">
+            <h2 class="section-title"><span class="idx mono">01</span><span class="txt">关于我</span></h2>
+
+            <!-- 以下为示例内容，可自行替换 -->
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>电子信息工程在读，目前把精力放在<b>嵌入式开发</b>和<b>信号处理</b>上。习惯从原理出发：先弄清电路怎么走、信号怎么变，再动手写代码、画板子。</p>
+                    <p>这里记录我做过的课程设计、小项目，和一些踩过的坑。</p>
+                </div>
+
+                <div class="spec">
+                    <div class="spec-row"><span class="spec-k mono">专业</span><span class="spec-v">电子信息工程</span></div>
+                    <div class="spec-row"><span class="spec-k mono">方向</span><span class="spec-v">嵌入式 · 信号处理 · 通信</span></div>
+                    <div class="spec-row"><span class="spec-k mono">状态</span><span class="spec-v">在读 · 保持学习</span></div>
+                    <div class="spec-row"><span class="spec-k mono">坐标</span><span class="spec-v">中国 · 你的城市</span></div>
+                </div>
             </div>
-            <div class="skill-tags">
-                <span class="tag">xxx</span>
-                <span class="tag">xxx</span>
-                <span class="tag">xxx</span>
-                <span class="tag">xxx</span>
-                <span class="tag">xxx</span>
-                <span class="tag">xxx</span>
+
+            <h3 class="sub-title mono">技能 / SKILLS</h3>
+            <ul class="skills">
+                <li>C / C++</li>
+                <li>Python</li>
+                <li>STM32 · 单片机</li>
+                <li>FPGA / Verilog</li>
+                <li>PCB 设计</li>
+                <li>MATLAB</li>
+                <li>信号与系统</li>
+                <li>数字信号处理</li>
+                <li>通信原理</li>
+                <li>模拟 / 数字电路</li>
+                <li>Keil · Multisim</li>
+                <li>Git</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 项目 -->
+    <section id="projects" class="section section-alt">
+        <div class="wrap">
+            <h2 class="section-title"><span class="idx mono">02</span><span class="txt">项目作品</span></h2>
+
+            <!-- 以下为示例内容，可自行替换 -->
+            <ul class="projects">
+                <li class="project" data-reveal>
+                    <span class="project-idx mono">01</span>
+                    <div class="project-body">
+                        <h3 class="project-title">基于 STM32 的智能环境监测</h3>
+                        <p class="project-desc">采集温湿度与光照，OLED 实时显示，串口上报到上位机。</p>
+                        <div class="project-tags mono"><span>STM32</span><span>C</span><span>传感器</span></div>
+                    </div>
+                    <a class="project-link" href="#">查看 →</a>
+                </li>
+                <li class="project" data-reveal>
+                    <span class="project-idx mono">02</span>
+                    <div class="project-body">
+                        <h3 class="project-title">FIR / IIR 数字滤波器设计</h3>
+                        <p class="project-desc">用 MATLAB 与 Python 完成滤波器设计、仿真与频谱分析。</p>
+                        <div class="project-tags mono"><span>MATLAB</span><span>DSP</span><span>Python</span></div>
+                    </div>
+                    <a class="project-link" href="#">查看 →</a>
+                </li>
+                <li class="project" data-reveal>
+                    <span class="project-idx mono">03</span>
+                    <div class="project-body">
+                        <h3 class="project-title">QPSK 调制解调仿真</h3>
+                        <p class="project-desc">通信原理课程设计：调制解调流程与误码率曲线仿真。</p>
+                        <div class="project-tags mono"><span>通信</span><span>MATLAB</span><span>Simulink</span></div>
+                    </div>
+                    <a class="project-link" href="#">查看 →</a>
+                </li>
+                <li class="project" data-reveal>
+                    <span class="project-idx mono">04</span>
+                    <div class="project-body">
+                        <h3 class="project-title">单片机最小系统 PCB</h3>
+                        <p class="project-desc">STM32 最小系统板原理图设计、PCB 布局与布线。</p>
+                        <div class="project-tags mono"><span>立创EDA</span><span>PCB</span><span>硬件</span></div>
+                    </div>
+                    <a class="project-link" href="#">查看 →</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 玩具实验室 -->
+    <section id="lab" class="section">
+        <div class="wrap">
+            <h2 class="section-title"><span class="idx mono">03</span><span class="txt">玩具实验室</span></h2>
+            <p class="lab-note mono">TOOLS / 几个小玩具 · 点一点试试</p>
+
+            <div class="lab-grid">
+
+                <!-- TOY-01 波形发生器 -->
+                <div class="toy" data-reveal>
+                    <div class="toy-head">
+                        <span class="toy-tag mono">TOY-01</span>
+                        <h3 class="toy-title">波形发生器</h3>
+                        <span class="toy-desc mono">signal generator</span>
+                    </div>
+                    <canvas id="scope" class="scope-canvas" width="620" height="200"></canvas>
+                    <div class="toy-controls">
+                        <div class="wave-btns">
+                            <button data-wave="sine" class="on">正弦</button>
+                            <button data-wave="square">方波</button>
+                            <button data-wave="triangle">三角</button>
+                            <button data-wave="sawtooth">锯齿</button>
+                        </div>
+                        <label class="slider-group">频率
+                            <input id="freq" type="range" min="0.5" max="8" step="0.5" value="2">
+                            <span id="freqVal" class="slider-val">2.0 Hz</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TOY-02 数码管时钟 -->
+                <div class="toy" data-reveal>
+                    <div class="toy-head">
+                        <span class="toy-tag mono">TOY-02</span>
+                        <h3 class="toy-title">数码管时钟</h3>
+                        <span class="toy-desc mono">seven-segment</span>
+                    </div>
+                    <div class="seg-clock" id="segClock"></div>
+                </div>
+
+                <!-- TOY-03 电阻色环 -->
+                <div class="toy" data-reveal>
+                    <div class="toy-head">
+                        <span class="toy-tag mono">TOY-03</span>
+                        <h3 class="toy-title">电阻色环计算器</h3>
+                        <span class="toy-desc mono">resistor code</span>
+                    </div>
+                    <div class="resistor" aria-hidden="true">
+                        <span class="res-lead"></span>
+                        <span class="res-body">
+                            <span class="res-band" data-band="0"></span>
+                            <span class="res-band" data-band="1"></span>
+                            <span class="res-band" data-band="2"></span>
+                            <span class="res-band" data-band="3"></span>
+                        </span>
+                        <span class="res-lead"></span>
+                    </div>
+                    <div class="res-value mono" id="resValue">4.7 kΩ ±5%</div>
+                    <div class="color-pickers" id="colorPickers"></div>
+                </div>
+
+                <!-- TOY-04 逻辑门 -->
+                <div class="toy" data-reveal>
+                    <div class="toy-head">
+                        <span class="toy-tag mono">TOY-04</span>
+                        <h3 class="toy-title">逻辑门实验</h3>
+                        <span class="toy-desc mono">logic gates</span>
+                    </div>
+                    <div class="gates" id="gates"></div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- 项目作品 -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">项目作品</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <h3>xxx</h3>
-                    <p>xxx</p>
-                    <a href="#">查看详情 →</a>
-                </div>
-                <div class="project-card">
-                    <h3>xxxx</h3>
-                    <p>xxx</p>
-                    <a href="#">查看详情 →</a>
-                </div>
-                <div class="project-card">
-                    <h3>xx</h3>
-                    <p>xxx</p>
-                    <a href="#">查看详情 →</a>
-                </div>
+    <!-- 联系 -->
+    <section id="contact" class="section section-alt">
+        <div class="wrap">
+            <h2 class="section-title"><span class="idx mono">04</span><span class="txt">联系</span></h2>
+
+            <div class="contact">
+                <!-- 以下为示例内容，可自行替换 -->
+                <a class="contact-item" href="mailto:hello@example.com">
+                    <span class="contact-k mono">邮箱</span>
+                    <span class="contact-v mono">不告诉你.com</span>
+                </a>
+                <a class="contact-item" href="https://github.com/你的ID" target="_blank" rel="noopener">
+                    <span class="contact-k mono">GitHub</span>
+                    <span class="contact-v mono">github.com/lanhai321</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- 页脚/联系 -->
-    <footer id="contact">
-        <div class="container">
-            <p>© 2026 蓝莓😼. All rights reserved.</p>
+    <!-- 页脚（含工程图签） -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="titleblock mono">
+                <div class="tb-cell"><span class="tb-k">名称</span><span class="tb-v">个人主页</span></div>
+                <div class="tb-cell"><span class="tb-k">设计</span><span class="tb-v">蓝莓😼</span></div>
+                <div class="tb-cell"><span class="tb-k">比例</span><span class="tb-v">1 : 1</span></div>
+                <div class="tb-cell tb-wide"><span class="tb-k">日期</span><span class="tb-v">2026 · 12</span></div>
+                <div class="tb-cell tb-wide"><span class="tb-k">图号</span><span class="tb-v">PW-001</span></div>
+            </div>
+            <p class="footer-note">© <span id="year">2026</span> 蓝莓😼 · 用电路和代码搭出来的小站</p>
         </div>
     </footer>
 
-    <!-- 引入外部JS文件，放在body末尾 -->
+    <!-- 隐藏彩蛋：连点 logo 5 次触发。
+         把下面「保持好奇，保持热爱。」换成只有你知道的那句话即可。 -->
+    <div class="egg-overlay" id="eggOverlay" aria-hidden="true">
+        <div class="egg-grid"></div>
+        <div class="egg-scanline"></div>
+        <div class="egg-msg">
+            <span class="egg-tag mono">I Love You MFET</span>
+            <span class="egg-text">菲菲,航航一直爱你。</span>
+            <span class="egg-hint mono">点击任意处关闭</span>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script src="toys.js"></script>
 </body>
 </html>
